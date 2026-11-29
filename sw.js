@@ -1,7 +1,7 @@
 /* Arabic Vocab Quest service worker
    - audio/*.mp3: cache-first (cached after first play or via Settings → Download all audio), serves Range requests from cache
    - HTML/navigation, manifest, icons: network-first with a 4 s timeout → cached copy (never pins a stale index.html) */
-const PAGE_CACHE = "arvq-page-v1", AUDIO_CACHE = "arvq-audio-v1";
+const PAGE_CACHE = "arvq-page-v2", AUDIO_CACHE = "arvq-audio-v1";
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(PAGE_CACHE).then(c => c.addAll(["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon.svg"])).catch(() => {})); });
 self.addEventListener("activate", e => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k !== PAGE_CACHE && k !== AUDIO_CACHE) await caches.delete(k);
